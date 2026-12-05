@@ -206,7 +206,7 @@ p{text-wrap:pretty}
 .chapter_ink *{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .chapter_ink .is-accent{stroke:var(--terra)}
 .chapter_ink .is-fill{fill:var(--terra)}
-.w-mod-motion .chapter_ink *{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 1.2s var(--ease),opacity .15s}
+.w-mod-motion .chapter_ink *{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .85s var(--ease),opacity .15s}
 .w-mod-motion .is-drawn .chapter_ink *{opacity:1}
 .w-mod-motion .chapter_ink .is-fill{fill-opacity:0;transition:stroke-dashoffset 1.2s var(--ease),fill-opacity .6s .8s}
 .w-mod-motion .chapter_ink [stroke-dasharray]{stroke-dasharray:.04 .04;stroke-dashoffset:0;opacity:0;transition:opacity .6s .4s}
@@ -701,7 +701,7 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
 .ink_head{fill:none;stroke:var(--terra);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ink_axis{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.45}
 .ink_years text,.ink_cap{font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:.14em;fill:var(--grey-text)}
-.ink_note text{font-family:var(--font-hand);font-size:25px;fill:var(--terra-deep)}
+.ink_note text{font-family:var(--font-display);font-style:italic;font-size:19.5px;font-weight:360;fill:var(--terra-deep)}
 .ink_note .ink_cap{font-family:var(--font-body);font-size:12.5px;font-weight:700;letter-spacing:.14em;fill:var(--ink)}
 .ink_tick{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
 .ink_pen{fill:var(--terra);opacity:0;transition:opacity .25s}
@@ -1348,7 +1348,6 @@ dialog .booking_modal-inner,dialog .video_modal-inner{max-height:calc(100dvh - 2
   .offer_card.is-letter{display:none}
   .chapter_topics{display:none}
   .results_wall .quote_card:nth-child(n+2):not(.is-story){display:none}
-  .newsletter_right .newsletter_issues-label,.newsletter_issues{display:none}
   .newsletter_component{row-gap:1.5rem}
   .newsletter_margin{margin-top:0}
   .footer_cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
@@ -1359,3 +1358,170 @@ dialog .booking_modal-inner,dialog .video_modal-inner{max-height:calc(100dvh - 2
 @media (max-width:991px){.outcomes_cases{grid-column:1 / -1}}
 @media (max-width:767px){.outcomes_cases{grid-template-columns:1fr;gap:1.25rem}}
 @media (max-width:767px){.archive_meta{display:none}}
+
+/* ---------- round 4: a shorter home page, fewer devices ---------- */
+/* by the numbers: the three figures sit right under the cover, where the invented "conversations" strip was */
+.section_proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bone)}
+.proof_stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.5rem;padding:1.5rem 0 1.6rem}
+.proof_stats div{display:flex;align-items:baseline;gap:.9rem;padding-left:1.25rem;border-left:1px solid var(--line)}
+.proof_stats div:first-child{padding-left:0;border-left:0}
+.proof_stats dd{font-family:var(--font-display);font-size:clamp(2rem,3vw,2.75rem);line-height:1;font-weight:300;letter-spacing:-.015em;color:var(--ink)}
+.proof_stats dt{font-size:.875rem;line-height:1.35;color:var(--grey-text);font-weight:600;max-width:15rem}
+.proof_stats sup a{color:inherit;text-decoration:none}
+@media (max-width:767px){
+  .proof_stats{grid-template-columns:1fr;row-gap:.6rem;padding:1rem 0 1.1rem}
+  .proof_stats div{padding-left:0;border-left:0}
+  .proof_stats dd{font-size:1.75rem;min-width:4.6rem}
+}
+/* sound familiar: four plain lines in her voice, hairline above each, no notebook paper */
+.familiar_list.is-plain{gap:1.5rem}
+.familiar_list.is-plain .familiar_card,.familiar_list.is-plain .familiar_card:nth-child(n),.familiar_list.is-plain .familiar_card:hover{min-height:0;padding:1.1rem 0 0;background:none;box-shadow:none;transform:none;border-top:1.5px solid var(--ink)}
+.familiar_list.is-plain .familiar_text{font-size:1.3rem;line-height:1.4}
+.section_familiar .padding-section-medium{padding-bottom:clamp(2.5rem,4vw,3.5rem)}
+@media (max-width:767px){.familiar_list.is-plain{gap:1rem}.familiar_list.is-plain .familiar_card,.familiar_list.is-plain .familiar_card:nth-child(n){padding:.8rem 0 0}.familiar_list.is-plain .familiar_text{font-size:1.125rem}}
+/* the four chapters: same drawn line, tighter rhythm (about 1.5 screens instead of 2.5) */
+@media (min-width:768px){
+  .section_chapters .padding-section-large{padding-top:clamp(4rem,6vw,5.5rem);padding-bottom:clamp(3.5rem,5vw,4.5rem)}
+  .chapters_header{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+  .chapters_component{row-gap:clamp(.5rem,1.5vw,1.25rem)}
+  .chapter_art{aspect-ratio:auto;height:clamp(13rem,19vw,16.5rem)}
+  .chapter_art svg{max-width:16rem;max-height:100%}
+  .chapter_content .heading-style-h3{margin-bottom:.6rem}
+  .chapter_content>p:not([class]){margin-bottom:.8rem}
+}
+/* results: four named quotes in one row */
+@media (min-width:992px){
+  .results_wall{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;align-items:start}
+  .results_wall .quote_card{margin-bottom:0}
+  .results_wall .quote_card.is-large blockquote{font-size:clamp(1.35rem,1.7vw,1.6rem);line-height:1.25}
+  .results_header{margin-bottom:2.25rem}
+}
+/* cohort: the offer and the next step are in the first screen */
+.cohort_hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:2rem}
+.cohort_hero-facts{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;font-size:.9375rem;color:var(--grey-text)}
+.cohort_hero-facts strong{font-family:var(--font-display);font-size:1.6rem;font-weight:350;color:var(--ink);letter-spacing:-.01em}
+.cohort_hero-facts span+span::before{content:"·";margin-right:1rem;color:var(--line-strong,#b9b1a3)}
+@media (max-width:767px){.cohort_hero-cta{margin-top:1.25rem;gap:.75rem 1rem}.cohort_hero-facts{font-size:.875rem}.cohort_hero-facts strong{font-size:1.35rem}}
+/* thanks: the guide downloads right here, one soft line about a call */
+.thanks_meta{font-weight:600;font-size:.8125rem;padding-left:.6rem;border-left:1px solid rgba(244,239,230,.5)}
+.thanks_try{max-width:36rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:1.0625rem}
+.thanks_try strong{display:block;font-family:var(--font-display);font-weight:400;font-size:1.25rem;margin-bottom:.25rem}
+.thanks_call{max-width:36rem;color:var(--grey-text)}
+.thanks_call a{color:var(--terra-deep);font-weight:700;text-underline-offset:.25em}
+/* the four chapters on wide screens: one row, the drawn line threads the four drawings left to right */
+@media (min-width:1200px){
+  .section_chapters{--cg:clamp(2.75rem,4vw,4rem)}
+  .chapters_header{max-width:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.5rem;align-items:end;margin-bottom:clamp(2.25rem,3.5vw,3.25rem)}
+  .chapters_header .eyebrow{grid-column:1 / -1}
+  .chapters_header .heading-style-h2{grid-column:1 / span 7;margin-bottom:0}
+  .chapters_header .text-size-medium{grid-column:9 / span 4;margin-bottom:.35rem}
+  .chapters_component{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--cg);row-gap:0;align-items:start}
+  .chapter_item,.chapter_item.is-flip{display:block}
+  .chapter_item .chapter_art,.chapter_item.is-flip .chapter_art{height:10.5rem;aspect-ratio:auto;display:flex;align-items:center;justify-content:flex-start;margin:0 0 2.5rem .5rem}
+  .chapter_art svg{width:auto;height:100%;max-width:100%;max-height:none}
+  .chapter_num{font-size:3.25rem;margin-bottom:.7rem}
+  .chapter_content .heading-style-h3{font-size:1.55rem;line-height:1.12;margin-bottom:.7rem;min-height:2.24em}
+  .chapter_content>p:not([class]){font-size:.9375rem;line-height:1.55;margin-bottom:1rem}
+  .chapter_topics{font-size:.875rem}
+  .chapter_note{position:static;display:block;margin-top:1.1rem;font-size:1.35rem;transform:rotate(-2deg);transform-origin:left}
+  .chapters_end{grid-column:1 / -1;margin-top:clamp(2.5rem,4vw,3.5rem);padding-left:calc(75% + var(--cg) * .75);gap:1rem}
+}
+/* cohort: one Wednesday as a plain agenda (the loop timeline stays on 1:1 Coaching only) */
+.agenda{margin-top:clamp(2rem,4vw,3.25rem)}
+.agenda_bar{display:flex;gap:4px;height:2.75rem;margin-bottom:2.25rem}
+.agenda_bar span{flex:var(--m) 1 0;position:relative;border:1.5px solid var(--ink);border-radius:3px;background:transparent}
+.agenda_bar span.is-core{background:var(--terra);border-color:var(--terra)}
+.agenda_bar i{position:absolute;left:0;top:calc(100% + .45rem);font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--grey-text);font-variant-numeric:tabular-nums}
+.agenda_bar b{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);white-space:nowrap}
+.agenda_table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
+.agenda_table thead th{padding:.75rem 0;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-text);text-align:left;border-bottom:1px solid var(--line)}
+.agenda_table th:last-child,.agenda_table td:last-child{text-align:right;white-space:nowrap}
+.agenda_table td{padding:1.1rem 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.agenda_table td:first-child{width:8rem;font-family:var(--font-display);font-size:1.5rem;font-weight:300;color:var(--terra-deep)}
+.agenda_table td:nth-child(2){padding-right:2rem;color:var(--grey-text);max-width:44rem}
+.agenda_table td strong{display:block;font-family:var(--font-display);font-weight:400;font-size:1.35rem;line-height:1.25;color:var(--ink);margin-bottom:.2rem}
+.agenda_table td:last-child{font-size:.875rem;font-weight:700;color:var(--ink)}
+.agenda_table tr.is-core td:first-child,.agenda_table tr.is-core td strong{color:var(--terra-deep)}
+
+@media (max-width:767px){
+  .agenda_bar{height:2rem;gap:3px;margin-bottom:1.9rem}
+  .agenda_bar i{font-size:.6875rem;letter-spacing:.04em}
+  .agenda_bar span:nth-child(5) i{left:auto;right:0}
+  .agenda_bar b{display:none}
+  .agenda_table thead{display:none}
+  .agenda_table,.agenda_table tbody,.agenda_table tr{display:block}
+  .agenda_table tr{display:grid;grid-template-columns:4rem 1fr auto;column-gap:.75rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .agenda_table td{display:block;padding:0;border:0}
+  .agenda_table td:first-child{width:auto;font-size:1.2rem}
+  .agenda_table td:nth-child(2){padding-right:0;font-size:.9375rem}
+  .agenda_table td strong{font-size:1.15rem}
+  .agenda_table td:last-child{font-size:.8125rem}
+
+}
+.thanks_component{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.5rem;row-gap:3.5rem;padding:clamp(3rem,7vw,5.5rem) 0 clamp(4rem,8vw,6rem)}
+.thanks_main{grid-column:1 / span 7;display:grid;gap:1.5rem;justify-items:start}
+.thanks_main .text-size-large{max-width:36rem}
+.thanks_cover{grid-column:9 / span 4;align-self:center;justify-self:center;display:block;color:inherit}
+.thanks_cover .guide_cover{--w:clamp(12rem,19vw,16.5rem);transform:rotate(4deg);transition:transform .5s var(--ease)}
+.thanks_cover:hover .guide_cover{transform:rotate(1.5deg) translateY(-4px)}
+.thanks_start{grid-column:1 / -1;border-top:1.5px solid var(--ink);padding-top:1.25rem}
+.thanks_start-title{font-size:.8125rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-text);font-family:var(--font-body);margin-bottom:.5rem}
+.thanks_start-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.5rem}
+.thanks_start-list a{display:grid;gap:.3rem;padding:.9rem 0;font-family:var(--font-display);font-size:1.3rem;line-height:1.25;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .2s}
+.thanks_start-list a:hover{color:var(--terra-deep)}
+.thanks_start-list span{font-family:var(--font-body);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--terra-deep)}
+@media (max-width:767px){
+  .thanks_component{row-gap:2.5rem}
+  .thanks_main,.thanks_cover{grid-column:1 / -1}
+  .thanks_cover{justify-self:start}
+  .thanks_cover .guide_cover{--w:8.5rem}
+  .thanks_start-list{grid-template-columns:1fr}
+  .thanks_start-list a{font-size:1.15rem}
+}
+.inq_form[hidden]{display:none}
+.nav_drawer-link[aria-current="page"]{color:var(--terra-deep);display:flex;align-items:center;gap:.6rem}
+.nav_drawer-link[aria-current="page"]::before{content:"";width:1rem;height:1.5px;background:currentColor}
+/* cohort closer: a real May list instead of a link that went to the call page */
+.waitlist_form{width:100%;max-width:34rem;margin-top:.75rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.waitlist_form[hidden]{display:none}
+.waitlist_label{display:block;font-weight:700;margin-bottom:.7rem}
+.waitlist_form .form_error{margin-top:.5rem}
+.waitlist_done{max-width:34rem;margin-top:.75rem;padding-top:1.25rem;border-top:1px solid var(--line);font-family:var(--font-display);font-size:1.25rem;line-height:1.35;color:var(--terra-deep)}
+.waitlist_done[hidden]{display:none}
+.waitlist_done:focus{outline:none}
+/* the story ends on a next step, not just a close button */
+.video_next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.video_next-facts{display:grid;gap:.15rem;font-size:.875rem;color:var(--grey-text)}
+.video_next-facts strong{font-family:var(--font-display);font-weight:400;font-size:1.2rem;color:var(--ink)}
+.video_next-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem}
+/* the thread runs behind each chapter drawing: a paper-coloured halo under the ink */
+.chapter_halo *{fill:none;stroke:var(--bone-2);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.w-mod-motion .chapter_halo{opacity:0;transition:opacity .5s .2s}
+.w-mod-motion .is-drawn .chapter_halo{opacity:1}
+/* home cohort card: what you get, instead of a stretch of empty green */
+.offer_gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1.5rem;width:100%;max-width:34rem;font-size:.9375rem;font-weight:600;color:var(--bone)}
+.offer_gets li{display:flex;align-items:baseline;gap:.6rem}
+.offer_gets li::before{content:"";flex:none;width:.9rem;height:1.5px;margin-top:.7em;background:var(--terra-light)}
+@media (max-width:767px){
+  .offer_gets{grid-template-columns:1fr 1fr;gap:.4rem 1rem;font-size:.875rem}
+  .offer_facts div:first-child{grid-column:1 / -1}
+  .offer_facts div:last-child{grid-column:auto}
+}
+@media (max-width:479px){
+  .footer_cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.75rem}
+}
+.section_proof .container-large{position:relative}
+.proof_note{position:absolute;right:0;bottom:.45rem;font-size:.6875rem;color:var(--grey-text)}
+@media (max-width:767px){.proof_note{position:static;padding-bottom:.9rem;margin-top:-.4rem}}
+.agenda_bar b{font-size:.8125rem;font-weight:800}
+.agenda_bar span.is-core{background:var(--terra-deep);border-color:var(--terra-deep)}
+/* the chapter-1 note sits under its topics at every width, so the thread never runs through it */
+@media (min-width:768px) and (max-width:1199px){.chapter_note{position:static;display:block;margin-top:1rem;font-size:1.35rem;transform:rotate(-2deg);transform-origin:left}}
+/* tablets (768–1199): chapter 1's drawing sits on the right, under the end of "four chapters.", so the thread
+   drops straight into it instead of sweeping back across the intro and the chapter text */
+@media (min-width:768px) and (max-width:1199px){
+  .chapter_item .chapter_art{grid-column:8 / span 5;grid-row:1}
+  .chapter_item .chapter_content{grid-column:2 / span 5;grid-row:1}
+  .chapter_item.is-flip .chapter_art{grid-column:1 / span 5;grid-row:1}
+  .chapter_item.is-flip .chapter_content{grid-column:7 / span 5;grid-row:1}
+}

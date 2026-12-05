@@ -17,7 +17,15 @@ toggle?.addEventListener('click', () => {
   drawer.hidden = open;
   toggle.querySelector('.nav_toggle-label').textContent = open ? 'Menu' : 'Close';
   nav.classList.toggle('is-open', !open);
+  // while the sheet is open, the page behind it is out of reach for Tab and screen readers
+  document.querySelectorAll('.page-wrapper > :not([data-nav-root])').forEach((el) => { el.inert = !open; });
   if (open) unlockScroll(); else { nav.classList.remove('is-hidden'); lockScroll(); }
+});
+// Tab from the sheet's last link comes back round to Close
+drawer?.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab' || e.shiftKey) return;
+  const items = [...drawer.querySelectorAll('a[href], button')];
+  if (document.activeElement === items[items.length - 1]) { e.preventDefault(); toggle.focus(); }
 });
 // the sheet only exists below 992px: close it if the window grows past that
 matchMedia('(min-width: 992px)').addEventListener('change', (e) => {
@@ -89,7 +97,7 @@ document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
     const err = form.querySelector('[data-form-error]');
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
     input.setAttribute('aria-invalid', ok ? 'false' : 'true');
-    if (!ok) { err.textContent = 'That email doesn’t look right. Check for a typo?'; input.focus(); return; }
+    if (!ok) { err.textContent = input.value.trim() ? 'That email doesn’t look right. Check for a typo?' : 'Add your email first.'; input.focus(); return; }
     location.href = form.getAttribute('action');
   });
 });
@@ -139,6 +147,25 @@ if (archive) {
   chips.find((c) => c.dataset.filter === want)?.click();
 }
 
+/* ---------- cohort: the May list (one field, stays on the page) ---------- */
+const wl = document.querySelector('[data-waitlist]');
+if (wl) {
+  const done = document.querySelector('[data-waitlist-done]');
+  const show = () => { wl.hidden = true; done.hidden = false; };
+  try { if (localStorage.getItem('aq-may') === '1') show(); } catch {}
+  wl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = wl.elements.email;
+    const v = input.value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (!ok) { wl.querySelector('[data-form-error]').textContent = v ? 'That email doesn’t look right. Check for a typo?' : 'Add your email first.'; input.focus(); return; }
+    try { localStorage.setItem('aq-may', '1'); } catch {}
+    show();
+    done.focus();
+  });
+}
+
 /* ---------- speaking inquiry: date, audience, format, budget (its own form, not the coaching call) ---------- */
 const inq = document.querySelector('[data-inquiry-form]');
 if (inq) {
@@ -149,7 +176,7 @@ if (inq) {
     e.preventDefault();
     const checks = [
       [f.name, !!f.name.value.trim(), 'Add your name so I know who’s asking.'],
-      [f.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()), 'That email doesn’t look right. Check for a typo?'],
+      [f.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()), f.email.value.trim() ? 'That email doesn’t look right. Check for a typo?' : 'Add your email so I can reply.'],
       [f.date, !!f.date.value.trim(), 'Add a date, or the month you have in mind.'],
       [f.size, !!f.size.value, 'Roughly how many people will be in the room?'],
       [f.format, !!f.format.value, 'Pick a format, or “Not sure yet”.'],
@@ -167,7 +194,8 @@ if (inq) {
     inq.hidden = true;
     done.hidden = false;
     requestAnimationFrame(() => done.classList.add('is-drawn-now'));
-    done.querySelector('[data-inquiry-title]').focus();
+    done.querySelector('[data-inquiry-title]').focus({ preventScroll: true });
+    done.closest('[data-inquiry]').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 }
 

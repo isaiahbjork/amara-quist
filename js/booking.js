@@ -2,39 +2,6 @@
 // Static build. In the Webflow build this block is replaced by a Cal.com inline embed
 // (see WEBFLOW_PORT.md); the markup and styles stay the same.
 
-const WEEKS = [
-  {
-    label: 'Dec 7 – 11, 2026',
-    days: [
-      { d: '2026-12-07', slots: ['9:00 AM*', '10:30 AM', '1:00 PM', '4:30 PM*'] },
-      { d: '2026-12-08', slots: ['8:30 AM', '10:30 AM', '12:00 PM*', '3:00 PM'] },
-      { d: '2026-12-09', note: 'Cohort day' },
-      { d: '2026-12-10', slots: ['9:30 AM', '11:00 AM*', '2:00 PM', '4:00 PM'] },
-      { d: '2026-12-11', slots: ['9:00 AM', '11:30 AM', '1:30 PM*'] },
-    ],
-  },
-  {
-    label: 'Dec 14 – 18, 2026',
-    days: [
-      { d: '2026-12-14', slots: ['9:00 AM', '10:30 AM', '2:00 PM', '4:30 PM'] },
-      { d: '2026-12-15', slots: ['8:30 AM*', '11:00 AM', '3:00 PM'] },
-      { d: '2026-12-16', note: 'Cohort day' },
-      { d: '2026-12-17', slots: ['9:30 AM', '1:00 PM', '3:30 PM*'] },
-      { d: '2026-12-18', slots: ['10:00 AM', '12:30 PM'] },
-    ],
-  },
-  {
-    label: 'Dec 21 – 25, 2026',
-    days: [
-      { d: '2026-12-21', slots: ['10:00 AM', '1:00 PM'] },
-      { d: '2026-12-22', slots: ['9:30 AM'] },
-      { d: '2026-12-23', slots: ['11:00 AM*'] },
-      { d: '2026-12-24', note: 'Closed' },
-      { d: '2026-12-25', note: 'Closed' },
-    ],
-  },
-];
-
 const fmt = (iso, opts) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', opts);
 
 // ---- time zones: Amara keeps her calendar in Eastern; visitors see their own clock first ----
@@ -65,6 +32,38 @@ const plusMinutes = (t, m) => {
   const h12 = ((H + 11) % 12) + 1;
   return `${h12}:${String(M).padStart(2, '0')} ${ap2}`;
 };
+// ---- three weeks of availability, always starting from this week (Mon–Wed) or next Monday ----
+// A fixed weekly rhythm (Wednesdays are cohort days), a few slots already taken, holidays closed,
+// and nothing offered in the past. In production Cal.com supplies this.
+const PATTERN = [
+  [['9:00 AM*', '10:30 AM', '1:00 PM', '4:30 PM*'], ['8:30 AM', '10:30 AM', '12:00 PM*', '3:00 PM'], null, ['9:30 AM', '11:00 AM*', '2:00 PM', '4:00 PM'], ['9:00 AM', '11:30 AM', '1:30 PM*']],
+  [['9:00 AM', '10:30 AM', '2:00 PM', '4:30 PM'], ['8:30 AM*', '11:00 AM', '3:00 PM'], null, ['9:30 AM', '1:00 PM', '3:30 PM*'], ['10:00 AM', '12:30 PM']],
+  [['10:00 AM', '1:00 PM*', '3:30 PM'], ['9:30 AM', '11:30 AM'], null, ['9:00 AM*', '12:00 PM', '2:30 PM'], ['11:00 AM', '1:00 PM']],
+];
+const CLOSED = ['12-24', '12-25', '12-31', '01-01'];
+const isoAdd = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+function makeWeeks(now = Date.now()) {
+  const today = dayOf(now, ET);
+  const dow = new Date(`${today}T00:00:00Z`).getUTCDay(); // 0 Sun … 6 Sat
+  const monday = dow >= 1 && dow <= 3 ? isoAdd(today, 1 - dow) : isoAdd(today, ((8 - dow) % 7) || 7);
+  const short = (iso, o) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
+  return PATTERN.map((week, w) => {
+    const start = isoAdd(monday, w * 7);
+    const end = isoAdd(start, 4);
+    const sameMonth = start.slice(5, 7) === end.slice(5, 7);
+    const label = `${short(start, { month: 'short', day: 'numeric' })} – ${sameMonth ? short(end, { day: 'numeric' }) : short(end, { month: 'short', day: 'numeric' })}, ${end.slice(0, 4)}`;
+    const days = week.map((slots, i) => {
+      const d = isoAdd(start, i);
+      if (CLOSED.includes(d.slice(5))) return { d, note: 'Closed' };
+      if (!slots) return { d, note: 'Cohort day' };
+      if (d < today) return { d, note: 'Past', past: true };
+      // a slot less than three hours away is no longer offered
+      return { d, slots: slots.map((t) => (!t.endsWith('*') && instant(d, t) < now + 3 * 36e5 ? `${t}*` : t)) };
+    });
+    return { label, days };
+  });
+}
+const WEEKS = makeWeeks();
 // the same wall clock as Eastern on every listed day? Then there is nothing to convert.
 const SAME = WEEKS.every((w) => w.days.every((d) => (d.slots || []).every((raw) => {
   const ms = instant(d.d, raw.replace('*', ''));
@@ -136,7 +135,7 @@ export function initBooking(root = document) {
       const long = fmt(day.d, { weekday: 'long', month: 'long', day: 'numeric' });
       col.innerHTML = `<p class="booking_day-head"><span class="booking_day-name">${fmt(day.d, { weekday: 'short' })}</span><span class="booking_day-date">${fmt(day.d, { day: 'numeric' })}</span><span class="sr-only">${long}</span></p>`;
       if (day.note) {
-        col.insertAdjacentHTML('beforeend', `<p class="booking_empty">${day.note}</p>`);
+        col.insertAdjacentHTML('beforeend', `<p class="booking_empty${day.past ? ' is-past' : ''}">${day.note}</p>`);
       }
       for (const raw of day.slots || []) {
         const t = raw.replace('*', '');
@@ -233,7 +232,7 @@ export function initBooking(root = document) {
     const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     form.email.setAttribute('aria-invalid', okEmail ? 'false' : 'true');
     if (!name || !okEmail) {
-      err.textContent = !name ? 'Add your first name so I know who I’m meeting.' : 'That email doesn’t look right. Check for a typo?';
+      err.textContent = !name ? 'Add your first name so I know who I’m meeting.' : email ? 'That email doesn’t look right. Check for a typo?' : 'Add your email so the invite has somewhere to go.';
       (!name ? form.name : form.email).focus();
       return;
     }
