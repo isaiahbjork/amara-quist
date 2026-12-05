@@ -1,0 +1,58 @@
+<section class="section_newsletter" id="newsletter" aria-labelledby="nl-title">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="newsletter_component">
+<!-- @include guide-cover -->
+          <div class="newsletter_left">
+            <p class="eyebrow is-light newsletter_eyebrow"><!-- @include avatar --><span>Free, every Monday at 6am ET</span></p>
+            <h2 id="nl-title" class="heading-style-h2">Monday Notes, for new managers</h2>
+            <p class="text-size-medium newsletter_lede">A four-minute letter before standup, usually built around a script you can use that week.</p>
+            <form class="newsletter_form" data-newsletter-form action="%BASE%thanks/" novalidate>
+              <label for="nl-email" class="newsletter_label">Work or personal email</label>
+              <div class="newsletter_row">
+                <input id="nl-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="nl-note nl-err">
+                <button type="submit" class="button is-accent">Send me Monday Notes</button>
+              </div>
+              <p class="form_error is-light" id="nl-err" data-form-error role="alert"></p>
+              <div class="newsletter_gift">
+                <div class="newsletter_gift-cover"><!-- @include guide-cover --></div>
+                <p class="newsletter_note" id="nl-note">Join 8,400 readers and get <strong>Your First Quarter</strong>, a free 31-page PDF guide, straight away. One click to leave.</p>
+              </div>
+            </form>
+            <p class="nl_inline-done is-light" data-nl-done hidden>You’re subscribed. Reply to any issue with your question.</p>
+          </div>
+          <div class="newsletter_right">
+            <p class="newsletter_issues-label">Latest issues</p>
+            <ol class="newsletter_issues" role="list">
+<!-- latest:start -->
+              <li class="newsletter_issue">
+                <a href="%BASE%writing/the-1-1-thats-secretly-a-status-meeting/" class="newsletter_issue-link">
+                  <span class="newsletter_issue-no">No. 147</span>
+                  <span class="newsletter_issue-title">The 1:1 that’s secretly a status meeting</span>
+                  <span class="newsletter_issue-date">Nov 30, 2026</span>
+                </a>
+              </li>
+              <li class="newsletter_issue">
+                <a href="%BASE%writing/mailbag-on-call-coaches-and-quiet-engineers/" class="newsletter_issue-link">
+                  <span class="newsletter_issue-no">No. 146</span>
+                  <span class="newsletter_issue-title">Mailbag: your October questions</span>
+                  <span class="newsletter_issue-date">Nov 23, 2026</span>
+                </a>
+              </li>
+              <li class="newsletter_issue">
+                <a href="%BASE%writing/how-to-say-this-isnt-ready-to-someone-senior/" class="newsletter_issue-link">
+                  <span class="newsletter_issue-no">No. 145</span>
+                  <span class="newsletter_issue-title">How to say “this isn’t ready” to someone more senior than you</span>
+                  <span class="newsletter_issue-date">Nov 16, 2026</span>
+                </a>
+              </li>
+<!-- latest:end -->
+            </ol>
+            <p class="newsletter_margin"><a href="%BASE%writing/">The archive</a> · <a href="%BASE%feed.xml">RSS</a> · Reply to any issue; I read every one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
