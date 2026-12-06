@@ -1,0 +1,28 @@
+{
+  "name": "04-amara-quist",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "gen": "node scripts/gen-posts.mjs",
+    "dev": "node scripts/gen-posts.mjs && vite",
+    "build": "node scripts/gen-posts.mjs && vite build",
+    "preview": "vite preview --port 4174"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "playwright": "1.60",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource/caveat": "^5.3.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30"
+  },
+  "type": "module"
+}

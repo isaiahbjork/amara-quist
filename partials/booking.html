@@ -1,0 +1,66 @@
+<div class="booking_card paper" data-booking>
+  <div class="booking_head">
+    <div class="booking_who">
+      <!-- @include avatar -->
+      <div>
+        <p class="booking_title">Free intro call with Amara</p>
+        <p class="booking_meta"><svg class="icon-1x1-small" aria-hidden="true"><use href="#i-clock"/></svg> 20 min <span aria-hidden="true">·</span> <svg class="icon-1x1-small" aria-hidden="true"><use href="#i-video"/></svg> Video call</p>
+      </div>
+    </div>
+    <div class="booking_week-nav">
+      <button type="button" class="booking_week-btn" data-week-prev aria-label="Previous week" disabled><svg class="icon-1x1-small" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+      <p class="booking_week-label" data-week-label aria-live="polite">Dec 7 – 11, 2026</p>
+      <button type="button" class="booking_week-btn" data-week-next aria-label="Next week"><svg class="icon-1x1-small" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+    </div>
+  </div>
+  <div class="booking_grid" data-week-grid role="group" aria-label="Available times, Eastern Time">
+    <noscript><p class="booking_noscript">Calendar needs JavaScript. Email hello@amaraquist.example and I’ll send three times.</p></noscript>
+  </div>
+  <div class="booking_foot">
+    <p class="booking_tz" data-tz-line><span>Times in Eastern (New York)</span><span class="booking_tz-count"><span data-slot-count>10</span> open this week</span></p>
+    <button type="button" class="text-link booking_continue" data-booking-continue hidden>
+      <span data-continue-label>Continue</span>
+      <svg class="icon-1x1-small" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </button>
+  </div>
+</div>
+
+<dialog class="booking_modal" data-booking-modal aria-labelledby="bm-title">
+  <div class="booking_modal-inner paper">
+    <button type="button" class="booking_modal-close" data-modal-close aria-label="Close"><svg class="icon-1x1-small" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="booking_step" data-step="form">
+      <p class="eyebrow">Step 2 of 2</p>
+      <h2 id="bm-title" class="heading-style-h4">Your call, <span data-modal-when>Tue, Dec 8 · 10:30 AM ET</span></h2>
+      <p class="booking_when-alt" data-modal-alt hidden></p>
+      <form class="booking_form" data-booking-form novalidate>
+        <div class="form_field">
+          <label for="bk-name">Your first name <span class="form_req">required</span></label>
+          <input id="bk-name" name="name" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="form_field">
+          <label for="bk-email">Work email <span class="form_req">required</span></label>
+          <input id="bk-email" name="email" type="email" autocomplete="email" required aria-describedby="bk-email-hint">
+          <p class="form_hint" id="bk-email-hint">The invite goes here. No newsletter unless you ask.</p>
+        </div>
+        <div class="form_field">
+          <label for="bk-note">What’s on your plate right now? <span class="form_opt">optional</span></label>
+          <textarea id="bk-note" name="note" rows="3" placeholder="e.g. Four months in, two reports who don’t get along, a reorg rumored for Q1."></textarea>
+        </div>
+        <p class="form_error" data-form-error role="alert"></p>
+        <button type="submit" class="button is-full">Confirm my call</button>
+        <p class="form_hint is-center">Reschedule or cancel with one click from the invite.</p>
+      </form>
+    </div>
+    <div class="booking_step" data-step="done" hidden>
+      <svg class="booking_done-mark" viewBox="0 0 120 120" aria-hidden="true">
+        <path data-draw-now pathLength="1" d="M60 12c27 1 47 22 46 49-1 26-23 46-49 45-26-1-45-22-44-48 1-25 21-45 45-46 9 0 17 2 24 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path data-draw-now pathLength="1" class="is-late" d="M38 62c6 6 11 12 16 19 10-16 21-30 34-42" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="heading-style-h4" data-done-title tabindex="-1">You’re booked, <span data-done-name>friend</span>.</h2>
+      <p class="booking_done-when" data-done-when>Tuesday, December 8 · 10:30–10:50 AM ET</p>
+      <p class="booking_done-alt" data-done-alt hidden></p>
+      <p class="text-size-regular">A calendar invite would land in your inbox now, with one question to think about before we talk. Bring the messy version.</p>
+      <button type="button" class="button is-secondary" data-modal-close>Back to the page</button>
+    </div>
+  </div>
+</dialog>
