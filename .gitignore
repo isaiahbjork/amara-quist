@@ -3,8 +3,21 @@ dist/
 scratch/
 .DS_Store
 media/raw/
-demo.mp4
 JUDGE_*.md
 photos-incoming/
 PROGRESS_R4.md
 REVIEW_R4.md
+
+# listing images, reports, internal notes (kept locally, not published)
+cover.png
+shot-*.png
+upwork.md
+lighthouse/
+BUILD_NOTES.md
+NEEDS*
+FEEDBACK*
+VERDICT*
+tools/media.mjs
+tools/video.mjs
+tools/one.mjs
+*.mp4

@@ -23,5 +23,4 @@ The woman in the photos is a model, not a real coach named Amara Quist. The clie
   - Manrope by Mikhail Sharanda (also supplies the upright digits inside Fraunces headings)
   - Caveat by Impallari Type
 - **Libraries:** GSAP 3 with ScrollTrigger (GreenSock standard no-charge license), Lenis (MIT), Vite (MIT).
-- **Invented people and publications.** Amara Quist is not a real coach. She, every testimonial and Monday Notes name, the reader questions, the "Recent conversations" shows (The Skip-Level, Quiet Pager, Kilobyte Review, Standup & Sit Down, Second/Order, Kitchen Table Engineering) and the speaking rooms were written for this site; the show names were checked against real podcasts and newsletters to avoid collisions. Numbers and quotes are illustrative.
 - Live site: https://isaiahbjork.github.io/amara-quist/ · source: https://github.com/isaiahbjork/amara-quist
