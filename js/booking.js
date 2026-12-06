@@ -1,6 +1,6 @@
 // Book-a-call card: week view -> pick a slot -> modal form -> confirmation.
 // Static build. In the Webflow build this block is replaced by a Cal.com inline embed
-// (see WEBFLOW_PORT.md); the markup and styles stay the same.
+// (see docs/webflow-port.md); the markup and styles stay the same.
 
 const fmt = (iso, opts) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', opts);
 
