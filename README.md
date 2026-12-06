@@ -4,6 +4,10 @@ A personal-brand site for a Philadelphia coach who works with engineers who now 
 
 ![The magazine-cover hero, the hand-drawn line threading the four chapters as you scroll, and a booking slot circled in ink](docs/scroll.gif)
 
+**Case study (51 s)** · click the frame to play
+
+[![Amara Quist case study video, 51 seconds](docs/case-study-poster.jpg)](https://isaiahbjork.github.io/amara-quist/case-study.mp4)
+
 **Live site:** https://isaiahbjork.github.io/amara-quist/
 
 ## What's inside
